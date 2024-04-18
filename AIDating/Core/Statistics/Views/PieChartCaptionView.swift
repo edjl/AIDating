@@ -17,7 +17,7 @@ struct PieChartCaptionView: View {
         HStack {
             let firstText = "\(texts[0]) \(counts[0]) (\(Int(round(proportions[0]*100.0)))%)"
             Text(firstText)
-                .font(.caption)
+                .font(.system(size: UIFont.preferredFont(forTextStyle: .footnote).pointSize + 1))
                 .fontWeight(.regular)
                 .foregroundColor(colors[0])
                 .multilineTextAlignment(.center)
@@ -27,10 +27,9 @@ struct PieChartCaptionView: View {
                 Text("-")
                     .font(.caption)
                     .fontWeight(.regular)
-                    .foregroundColor(Color.black)
-                let longText = "\(texts[index]) \(counts[index]) (\(Int(round(proportions[index]*100.0)))%)"
-                Text(longText)
-                    .font(.footnote)
+                let followingText = "\(texts[index]) \(counts[index]) (\(Int(round(proportions[index]*100.0)))%)"
+                Text(followingText)
+                    .font(.system(size: UIFont.preferredFont(forTextStyle: .footnote).pointSize + 1))
                     .fontWeight(.regular)
                     .foregroundColor(colors[index])
                     .multilineTextAlignment(.center)

@@ -123,7 +123,7 @@ struct StatisticsView: View {
         rightSwipeCount: 85,
         hairLengthCount: [50, 35],
         hairColorCount: [10, 5, 30, 20, 20],
-        eyeColorCount: [25, 15, 25, 10, 10],
+        eyeColorCount: [20, 9, 21, 21, 13],
         skinToneCount: [50, 35],
         speciesCount: [20, 30, 35]
     ))
