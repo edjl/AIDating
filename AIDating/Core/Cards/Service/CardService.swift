@@ -61,8 +61,7 @@ struct CardService {
             let textDict = dataDict?["Text"] as? [String: Any]
             job = textDict?["Job"] as? String ?? ""
             constellation = textDict?["Constellation"] as? String ?? ""
-            let nameDict = textDict?["Name"] as? [String: Any]
-            firstName = nameDict?["First"] as? String ?? ""
+            firstName = textDict?["Name"] as? String ?? ""
             
             let imageDict = dataDict?["Image"] as? [String: Any]
             eyeColor = ProfileImageColor(rawValue: (imageDict?["Eyes"] as? [String: Any])?["Color"] as! String) ?? ProfileImageColor.Red
