@@ -28,7 +28,7 @@ struct PieChartCaptionView: View {
                     .font(.caption)
                     .fontWeight(.regular)
                     .foregroundColor(Color.black)
-                let longText = "\(texts[index]) \(counts[index]) (\(Int(round(proportions[1]*100.0)))%)"
+                let longText = "\(texts[index]) \(counts[index]) (\(Int(round(proportions[index]*100.0)))%)"
                 Text(longText)
                     .font(.footnote)
                     .fontWeight(.regular)
