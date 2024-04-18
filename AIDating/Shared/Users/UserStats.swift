@@ -1,0 +1,157 @@
+//
+//  UserStats.swift
+//  AIDating
+//
+//  Created by Edward Lee on 2024-04-15.
+//
+
+import SwiftUI
+
+class UserStats: ObservableObject {
+    @Published var leftSwipeCount: Int = 0
+    @Published var rightSwipeCount: Int = 0
+    private let leftSwipeCountKey: String = "leftSwipeKey"
+    private let rightSwipeCountKey: String = "rightSwipeKey"
+    
+    @Published var hairLengthCount = [0, 0]
+    private let hairLengthCountKey: String = "hairLengthKey"
+    @Published var hairColorCount = [0, 0, 0, 0, 0]
+    private let hairColorCountKey: String = "hairColorKey"
+    @Published var eyeColorCount = [0, 0, 0, 0, 0]
+    private let eyeColorCountKey: String = "eyeColorKey"
+    @Published var skinToneCount = [0, 0]
+    private let skinToneCountKey: String = "skinToneKey"
+    @Published var speciesCount = [0, 0, 0]
+    private let speciesCountKey: String = "speciesKey"
+    
+    init() {
+        loadData()
+    }
+    init(leftSwipeCount: Int, rightSwipeCount: Int) {
+        self.leftSwipeCount = leftSwipeCount
+        self.rightSwipeCount = rightSwipeCount
+        saveData()
+    }
+    init(leftSwipeCount: Int, rightSwipeCount: Int, hairLengthCount: [Int], hairColorCount: [Int], eyeColorCount: [Int], skinToneCount: [Int], speciesCount: [Int]) {
+        self.leftSwipeCount = leftSwipeCount
+        self.rightSwipeCount = rightSwipeCount
+        self.hairLengthCount = hairLengthCount
+        self.hairColorCount = hairColorCount
+        self.eyeColorCount = eyeColorCount
+        self.skinToneCount = skinToneCount
+        self.speciesCount = speciesCount
+        saveData()
+    }
+    
+    func reject(profile: Profile) {
+        leftSwipeCount += 1
+        saveData()
+    }
+    func like(profile: Profile) {
+        rightSwipeCount += 1
+        if !profile.hairLength {
+            hairLengthCount[0] += 1
+        }
+        else {
+            hairLengthCount[1] += 1
+        }
+        hairColorCount[profile.hairColor.toInt()] += 1
+        eyeColorCount[profile.eyeColor.toInt()] += 1
+        if !profile.skinTone {
+            skinToneCount[0] += 1
+        }
+        else {
+            skinToneCount[1] += 1
+        }
+        speciesCount[profile.species.toInt()] += 1
+        saveData()
+    }
+    
+    func getSwipeNum() -> Int {
+        leftSwipeCount = UserDefaults.standard.integer(forKey: leftSwipeCountKey)
+        rightSwipeCount = UserDefaults.standard.integer(forKey: rightSwipeCountKey)
+        return leftSwipeCount + rightSwipeCount
+    }
+    
+    func loadData() {
+        leftSwipeCount = UserDefaults.standard.integer(forKey: leftSwipeCountKey)
+        rightSwipeCount = UserDefaults.standard.integer(forKey: rightSwipeCountKey)
+        
+        if let encodedData = UserDefaults.standard.data(forKey: hairLengthCountKey) {
+            do {
+                if let decodedData = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSNumber.self], from: encodedData) as? [Int] {
+                            hairLengthCount = decodedData
+                }
+            } catch {
+#if DEBUG
+                print("HairLength Error loading data: \(error.localizedDescription)")
+#endif
+            }
+        }
+        if let encodedData = UserDefaults.standard.data(forKey: hairColorCountKey) {
+            do {
+                if let decodedData = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSNumber.self], from: encodedData) as? [Int] {
+                            hairColorCount = decodedData
+                }
+            } catch {
+#if DEBUG
+                print("HairColor Error loading data: \(error.localizedDescription)")
+#endif
+            }
+        }
+        if let encodedData = UserDefaults.standard.data(forKey: eyeColorCountKey) {
+            do {
+                if let decodedData = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSNumber.self], from: encodedData) as? [Int] {
+                            eyeColorCount = decodedData
+                }
+            } catch {
+#if DEBUGv
+                print("EyeColor Error loading data: \(error.localizedDescription)")
+#endif
+            }
+        }
+        if let encodedData = UserDefaults.standard.data(forKey: skinToneCountKey) {
+            do {
+                if let decodedData = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSNumber.self], from: encodedData) as? [Int] {
+                            skinToneCount = decodedData
+                }
+            } catch {
+#if DEBUG
+                print("SkinTone Error loading data: \(error.localizedDescription)")
+#endif
+            }
+        }
+        if let encodedData = UserDefaults.standard.data(forKey: speciesCountKey) {
+            do {
+                if let decodedData = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSArray.self, NSNumber.self], from: encodedData) as? [Int] {
+                            speciesCount = decodedData
+                }
+            } catch {
+#if DEBUG
+                print("Species Error loading data: \(error.localizedDescription)")
+#endif
+            }
+        }
+    }
+    
+    func saveData() {
+        UserDefaults.standard.set(leftSwipeCount, forKey: leftSwipeCountKey)
+        UserDefaults.standard.set(rightSwipeCount, forKey: rightSwipeCountKey)
+        
+        do {
+            let encodedData1 = try NSKeyedArchiver.archivedData(withRootObject: hairLengthCount, requiringSecureCoding: false)
+            UserDefaults.standard.set(encodedData1, forKey: hairLengthCountKey)
+            let encodedData2 = try NSKeyedArchiver.archivedData(withRootObject: hairColorCount, requiringSecureCoding: false)
+            UserDefaults.standard.set(encodedData2, forKey: hairColorCountKey)
+            let encodedData3 = try NSKeyedArchiver.archivedData(withRootObject: eyeColorCount, requiringSecureCoding: false)
+            UserDefaults.standard.set(encodedData3, forKey: eyeColorCountKey)
+            let encodedData4 = try NSKeyedArchiver.archivedData(withRootObject: skinToneCount, requiringSecureCoding: false)
+            UserDefaults.standard.set(encodedData4, forKey: skinToneCountKey)
+            let encodedData5 = try NSKeyedArchiver.archivedData(withRootObject: speciesCount, requiringSecureCoding: false)
+            UserDefaults.standard.set(encodedData5, forKey: speciesCountKey)
+        } catch {
+            print("Error saving data: \(error.localizedDescription)")
+        }
+    }
+
+}

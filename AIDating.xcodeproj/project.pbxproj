@@ -8,17 +8,69 @@
 
 /* Begin PBXBuildFile section */
 		0A6A9AFD2BCD729100D95A87 /* AIDatingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9AFC2BCD729100D95A87 /* AIDatingApp.swift */; };
-		0A6A9AFF2BCD729100D95A87 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9AFE2BCD729100D95A87 /* ContentView.swift */; };
+		0A6A9AFF2BCD729100D95A87 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9AFE2BCD729100D95A87 /* MainTabView.swift */; };
 		0A6A9B012BCD729400D95A87 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A6A9B002BCD729400D95A87 /* Assets.xcassets */; };
 		0A6A9B042BCD729400D95A87 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A6A9B032BCD729400D95A87 /* Preview Assets.xcassets */; };
+		0A6A9B0F2BCD732500D95A87 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B0E2BCD732500D95A87 /* Constants.swift */; };
+		0A6A9B112BCD735500D95A87 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B102BCD735500D95A87 /* MockData.swift */; };
+		0A6A9B162BCD73CE00D95A87 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B152BCD73CE00D95A87 /* Profile.swift */; };
+		0A6A9B1C2BCD748000D95A87 /* CardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B1B2BCD748000D95A87 /* CardModel.swift */; };
+		0A6A9B1F2BCD74AC00D95A87 /* SwipeAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B1E2BCD74AC00D95A87 /* SwipeAction.swift */; };
+		0A6A9B242BCD750700D95A87 /* ProfileInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B232BCD750700D95A87 /* ProfileInfoView.swift */; };
+		0A6A9B262BCD752F00D95A87 /* SwipeActionIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B252BCD752F00D95A87 /* SwipeActionIndicatorView.swift */; };
+		0A6A9B282BCD755100D95A87 /* SwipeActionButtonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B272BCD755100D95A87 /* SwipeActionButtonsView.swift */; };
+		0A6A9B2A2BCD758700D95A87 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B292BCD758700D95A87 /* CardView.swift */; };
+		0A6A9B2C2BCD75C300D95A87 /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B2B2BCD75C300D95A87 /* CardStackView.swift */; };
+		0A6A9B2E2BCD75F700D95A87 /* CardsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B2D2BCD75F700D95A87 /* CardsViewModel.swift */; };
+		0A6A9B302BCD761100D95A87 /* CardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B2F2BCD761100D95A87 /* CardService.swift */; };
+		0A6A9B332BCD776200D95A87 /* UserStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B322BCD776200D95A87 /* UserStats.swift */; };
+		0A6A9B362BCD7A8200D95A87 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B352BCD7A8200D95A87 /* StatisticsView.swift */; };
+		0A6A9B392BCD7E4E00D95A87 /* ProportionalBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B382BCD7E4E00D95A87 /* ProportionalBarView.swift */; };
+		0A6A9B3B2BCD947600D95A87 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */; };
+		0A6A9B3E2BCD95B200D95A87 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B3D2BCD95B200D95A87 /* FirebaseAnalytics */; };
+		0A6A9B402BCD95B200D95A87 /* FirebaseAnalyticsSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */; };
+		0A6A9B432BCD98E100D95A87 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */; };
+		0A6A9B452BCD98F300D95A87 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B442BCD98F300D95A87 /* FirebaseStorage */; };
+		0A6A9B472BCEA29100D95A87 /* ProfileImageColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B462BCEA29000D95A87 /* ProfileImageColor.swift */; };
+		0A6A9B492BCEA2F800D95A87 /* Species.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B482BCEA2F800D95A87 /* Species.swift */; };
+		0A6A9B4F2BCF4E9700D95A87 /* PieChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B4E2BCF4E9700D95A87 /* PieChartView.swift */; };
+		0A6A9B512BCF700500D95A87 /* Arc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B502BCF700500D95A87 /* Arc.swift */; };
+		0A6A9B542BD0908000D95A87 /* PieChartCaptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B532BD0908000D95A87 /* PieChartCaptionView.swift */; };
+		0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B572BD09F8700D95A87 /* ContactView.swift */; };
+		0A6A9B5A2BD1557800D95A87 /* SecurityConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */; };
+		0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0A6A9AF92BCD729100D95A87 /* AIDating.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AIDating.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A6A9AFC2BCD729100D95A87 /* AIDatingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIDatingApp.swift; sourceTree = "<group>"; };
-		0A6A9AFE2BCD729100D95A87 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		0A6A9AFE2BCD729100D95A87 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		0A6A9B002BCD729400D95A87 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0A6A9B032BCD729400D95A87 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		0A6A9B0E2BCD732500D95A87 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		0A6A9B102BCD735500D95A87 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		0A6A9B152BCD73CE00D95A87 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		0A6A9B1B2BCD748000D95A87 /* CardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModel.swift; sourceTree = "<group>"; };
+		0A6A9B1E2BCD74AC00D95A87 /* SwipeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeAction.swift; sourceTree = "<group>"; };
+		0A6A9B232BCD750700D95A87 /* ProfileInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileInfoView.swift; sourceTree = "<group>"; };
+		0A6A9B252BCD752F00D95A87 /* SwipeActionIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeActionIndicatorView.swift; sourceTree = "<group>"; };
+		0A6A9B272BCD755100D95A87 /* SwipeActionButtonsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeActionButtonsView.swift; sourceTree = "<group>"; };
+		0A6A9B292BCD758700D95A87 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		0A6A9B2B2BCD75C300D95A87 /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
+		0A6A9B2D2BCD75F700D95A87 /* CardsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsViewModel.swift; sourceTree = "<group>"; };
+		0A6A9B2F2BCD761100D95A87 /* CardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardService.swift; sourceTree = "<group>"; };
+		0A6A9B322BCD776200D95A87 /* UserStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStats.swift; sourceTree = "<group>"; };
+		0A6A9B352BCD7A8200D95A87 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		0A6A9B382BCD7E4E00D95A87 /* ProportionalBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProportionalBarView.swift; sourceTree = "<group>"; };
+		0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		0A6A9B462BCEA29000D95A87 /* ProfileImageColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileImageColor.swift; sourceTree = "<group>"; };
+		0A6A9B482BCEA2F800D95A87 /* Species.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Species.swift; sourceTree = "<group>"; };
+		0A6A9B4E2BCF4E9700D95A87 /* PieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartView.swift; sourceTree = "<group>"; };
+		0A6A9B502BCF700500D95A87 /* Arc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Arc.swift; sourceTree = "<group>"; };
+		0A6A9B532BD0908000D95A87 /* PieChartCaptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartCaptionView.swift; sourceTree = "<group>"; };
+		0A6A9B572BD09F8700D95A87 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
+		0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityConstants.swift; sourceTree = "<group>"; };
+		0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -26,6 +78,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A6A9B402BCD95B200D95A87 /* FirebaseAnalyticsSwift in Frameworks */,
+				0A6A9B452BCD98F300D95A87 /* FirebaseStorage in Frameworks */,
+				0A6A9B3E2BCD95B200D95A87 /* FirebaseAnalytics in Frameworks */,
+				0A6A9B432BCD98E100D95A87 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -37,6 +93,7 @@
 			children = (
 				0A6A9AFB2BCD729100D95A87 /* AIDating */,
 				0A6A9AFA2BCD729100D95A87 /* Products */,
+				0A6A9B412BCD98E000D95A87 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -51,9 +108,12 @@
 		0A6A9AFB2BCD729100D95A87 /* AIDating */ = {
 			isa = PBXGroup;
 			children = (
-				0A6A9AFC2BCD729100D95A87 /* AIDatingApp.swift */,
-				0A6A9AFE2BCD729100D95A87 /* ContentView.swift */,
+				0A6A9B0A2BCD72AF00D95A87 /* App */,
+				0A6A9B172BCD740600D95A87 /* Core */,
+				0A6A9B132BCD73A900D95A87 /* Shared */,
+				0A6A9B0B2BCD72DF00D95A87 /* Utils */,
 				0A6A9B002BCD729400D95A87 /* Assets.xcassets */,
+				0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */,
 				0A6A9B022BCD729400D95A87 /* Preview Content */,
 			);
 			path = AIDating;
@@ -65,6 +125,186 @@
 				0A6A9B032BCD729400D95A87 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		0A6A9B0A2BCD72AF00D95A87 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9AFC2BCD729100D95A87 /* AIDatingApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0A6A9B0B2BCD72DF00D95A87 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B0C2BCD72EC00D95A87 /* Constants */,
+				0A6A9B0D2BCD72F600D95A87 /* MockData */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		0A6A9B0C2BCD72EC00D95A87 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B0E2BCD732500D95A87 /* Constants.swift */,
+				0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		0A6A9B0D2BCD72F600D95A87 /* MockData */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B102BCD735500D95A87 /* MockData.swift */,
+			);
+			path = MockData;
+			sourceTree = "<group>";
+		};
+		0A6A9B132BCD73A900D95A87 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B142BCD73B300D95A87 /* Profiles */,
+				0A6A9B312BCD775100D95A87 /* Users */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		0A6A9B142BCD73B300D95A87 /* Profiles */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B152BCD73CE00D95A87 /* Profile.swift */,
+				0A6A9B462BCEA29000D95A87 /* ProfileImageColor.swift */,
+				0A6A9B482BCEA2F800D95A87 /* Species.swift */,
+			);
+			path = Profiles;
+			sourceTree = "<group>";
+		};
+		0A6A9B172BCD740600D95A87 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B552BD09F5B00D95A87 /* ContactPage */,
+				0A6A9B182BCD741400D95A87 /* Cards */,
+				0A6A9B342BCD7A5C00D95A87 /* Statistics */,
+				0A6A9B192BCD741C00D95A87 /* TabBar */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		0A6A9B182BCD741400D95A87 /* Cards */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B1A2BCD747000D95A87 /* Model */,
+				0A6A9B222BCD74CD00D95A87 /* Service */,
+				0A6A9B212BCD74C800D95A87 /* ViewModel */,
+				0A6A9B202BCD74C200D95A87 /* Views */,
+			);
+			path = Cards;
+			sourceTree = "<group>";
+		};
+		0A6A9B192BCD741C00D95A87 /* TabBar */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9AFE2BCD729100D95A87 /* MainTabView.swift */,
+			);
+			path = TabBar;
+			sourceTree = "<group>";
+		};
+		0A6A9B1A2BCD747000D95A87 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B1B2BCD748000D95A87 /* CardModel.swift */,
+				0A6A9B1E2BCD74AC00D95A87 /* SwipeAction.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		0A6A9B202BCD74C200D95A87 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B232BCD750700D95A87 /* ProfileInfoView.swift */,
+				0A6A9B252BCD752F00D95A87 /* SwipeActionIndicatorView.swift */,
+				0A6A9B272BCD755100D95A87 /* SwipeActionButtonsView.swift */,
+				0A6A9B292BCD758700D95A87 /* CardView.swift */,
+				0A6A9B2B2BCD75C300D95A87 /* CardStackView.swift */,
+				0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0A6A9B212BCD74C800D95A87 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B2D2BCD75F700D95A87 /* CardsViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		0A6A9B222BCD74CD00D95A87 /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B2F2BCD761100D95A87 /* CardService.swift */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		0A6A9B312BCD775100D95A87 /* Users */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B322BCD776200D95A87 /* UserStats.swift */,
+			);
+			path = Users;
+			sourceTree = "<group>";
+		};
+		0A6A9B342BCD7A5C00D95A87 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B522BCF700A00D95A87 /* Model */,
+				0A6A9B372BCD7A8900D95A87 /* Views */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+		0A6A9B372BCD7A8900D95A87 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B382BCD7E4E00D95A87 /* ProportionalBarView.swift */,
+				0A6A9B352BCD7A8200D95A87 /* StatisticsView.swift */,
+				0A6A9B4E2BCF4E9700D95A87 /* PieChartView.swift */,
+				0A6A9B532BD0908000D95A87 /* PieChartCaptionView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0A6A9B412BCD98E000D95A87 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0A6A9B522BCF700A00D95A87 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B502BCF700500D95A87 /* Arc.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		0A6A9B552BD09F5B00D95A87 /* ContactPage */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B562BD09F7200D95A87 /* Views */,
+			);
+			path = ContactPage;
+			sourceTree = "<group>";
+		};
+		0A6A9B562BD09F7200D95A87 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0A6A9B572BD09F8700D95A87 /* ContactView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -83,6 +323,12 @@
 			dependencies = (
 			);
 			name = AIDating;
+			packageProductDependencies = (
+				0A6A9B3D2BCD95B200D95A87 /* FirebaseAnalytics */,
+				0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */,
+				0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */,
+				0A6A9B442BCD98F300D95A87 /* FirebaseStorage */,
+			);
 			productName = AIDating;
 			productReference = 0A6A9AF92BCD729100D95A87 /* AIDating.app */;
 			productType = "com.apple.product-type.application";
@@ -111,6 +357,9 @@
 				Base,
 			);
 			mainGroup = 0A6A9AF02BCD729100D95A87;
+			packageReferences = (
+				0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = 0A6A9AFA2BCD729100D95A87 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -127,6 +376,7 @@
 			files = (
 				0A6A9B042BCD729400D95A87 /* Preview Assets.xcassets in Resources */,
 				0A6A9B012BCD729400D95A87 /* Assets.xcassets in Resources */,
+				0A6A9B3B2BCD947600D95A87 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,8 +387,31 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0A6A9AFF2BCD729100D95A87 /* ContentView.swift in Sources */,
+				0A6A9B4F2BCF4E9700D95A87 /* PieChartView.swift in Sources */,
+				0A6A9AFF2BCD729100D95A87 /* MainTabView.swift in Sources */,
+				0A6A9B512BCF700500D95A87 /* Arc.swift in Sources */,
+				0A6A9B302BCD761100D95A87 /* CardService.swift in Sources */,
+				0A6A9B282BCD755100D95A87 /* SwipeActionButtonsView.swift in Sources */,
+				0A6A9B542BD0908000D95A87 /* PieChartCaptionView.swift in Sources */,
+				0A6A9B162BCD73CE00D95A87 /* Profile.swift in Sources */,
+				0A6A9B112BCD735500D95A87 /* MockData.swift in Sources */,
+				0A6A9B362BCD7A8200D95A87 /* StatisticsView.swift in Sources */,
+				0A6A9B242BCD750700D95A87 /* ProfileInfoView.swift in Sources */,
 				0A6A9AFD2BCD729100D95A87 /* AIDatingApp.swift in Sources */,
+				0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */,
+				0A6A9B392BCD7E4E00D95A87 /* ProportionalBarView.swift in Sources */,
+				0A6A9B0F2BCD732500D95A87 /* Constants.swift in Sources */,
+				0A6A9B332BCD776200D95A87 /* UserStats.swift in Sources */,
+				0A6A9B1C2BCD748000D95A87 /* CardModel.swift in Sources */,
+				0A6A9B262BCD752F00D95A87 /* SwipeActionIndicatorView.swift in Sources */,
+				0A6A9B2C2BCD75C300D95A87 /* CardStackView.swift in Sources */,
+				0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */,
+				0A6A9B2E2BCD75F700D95A87 /* CardsViewModel.swift in Sources */,
+				0A6A9B492BCEA2F800D95A87 /* Species.swift in Sources */,
+				0A6A9B2A2BCD758700D95A87 /* CardView.swift in Sources */,
+				0A6A9B1F2BCD74AC00D95A87 /* SwipeAction.swift in Sources */,
+				0A6A9B472BCEA29100D95A87 /* ProfileImageColor.swift in Sources */,
+				0A6A9B5A2BD1557800D95A87 /* SecurityConstants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,13 +545,15 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AIDating/Preview Content\"";
+				DEVELOPMENT_TEAM = 7T3G2FY7ZM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Anime Dating Sim";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -300,13 +575,15 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AIDating/Preview Content\"";
+				DEVELOPMENT_TEAM = 7T3G2FY7ZM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Anime Dating Sim";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -342,6 +619,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.24.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0A6A9B3D2BCD95B200D95A87 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsSwift;
+		};
+		0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		0A6A9B442BCD98F300D95A87 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0A6A9AF12BCD729100D95A87 /* Project object */;
 }
