@@ -8,4 +8,10 @@ The scripts to fill the Firebase DB can be found here: https://github.com/edjl/A
 
 Ideally uses iPhone with iOS 17+.
 
+## Running
+
 Ideally uses xCode 15+.
+
+Will need to create these files:
+  AIDating/Utils/Constants/SecurityConstants.swift
+  AIDating/GoogleService-Info.plist
