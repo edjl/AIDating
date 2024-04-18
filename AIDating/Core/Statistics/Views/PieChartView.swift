@@ -40,7 +40,6 @@ struct PieChartView: View {
                 ForEach(0..<slicesNum, id: \.self) { index in
                     let proportionStart = startProportions[index]
                     let proportionAngle = proportions[index]
-                    
                     if proportionAngle != 0.0 {
                         let normalStart = 360.0 * proportionStart
                         let normalEnd = normalStart + 360.0 * proportionAngle
