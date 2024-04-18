@@ -13,5 +13,5 @@ Ideally uses iPhone with iOS 17+.
 Ideally uses xCode 15+.
 
 Will need to create these files:
-  AIDating/Utils/Constants/SecurityConstants.swift
-  AIDating/GoogleService-Info.plist
+  - AIDating/Utils/Constants/SecurityConstants.swift
+  - AIDating/GoogleService-Info.plist
