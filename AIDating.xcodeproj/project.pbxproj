@@ -26,7 +26,6 @@
 		0A6A9B332BCD776200D95A87 /* UserStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B322BCD776200D95A87 /* UserStats.swift */; };
 		0A6A9B362BCD7A8200D95A87 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B352BCD7A8200D95A87 /* StatisticsView.swift */; };
 		0A6A9B392BCD7E4E00D95A87 /* ProportionalBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B382BCD7E4E00D95A87 /* ProportionalBarView.swift */; };
-		0A6A9B3B2BCD947600D95A87 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */; };
 		0A6A9B3E2BCD95B200D95A87 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B3D2BCD95B200D95A87 /* FirebaseAnalytics */; };
 		0A6A9B402BCD95B200D95A87 /* FirebaseAnalyticsSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */; };
 		0A6A9B432BCD98E100D95A87 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */; };
@@ -39,6 +38,8 @@
 		0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B572BD09F8700D95A87 /* ContactView.swift */; };
 		0A6A9B5A2BD1557800D95A87 /* SecurityConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */; };
 		0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */; };
+		0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */; };
+		0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109892BD4888700344805 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -62,7 +63,6 @@
 		0A6A9B322BCD776200D95A87 /* UserStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStats.swift; sourceTree = "<group>"; };
 		0A6A9B352BCD7A8200D95A87 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
 		0A6A9B382BCD7E4E00D95A87 /* ProportionalBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProportionalBarView.swift; sourceTree = "<group>"; };
-		0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		0A6A9B462BCEA29000D95A87 /* ProfileImageColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileImageColor.swift; sourceTree = "<group>"; };
 		0A6A9B482BCEA2F800D95A87 /* Species.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Species.swift; sourceTree = "<group>"; };
 		0A6A9B4E2BCF4E9700D95A87 /* PieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartView.swift; sourceTree = "<group>"; };
@@ -71,6 +71,9 @@
 		0A6A9B572BD09F8700D95A87 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
 		0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityConstants.swift; sourceTree = "<group>"; };
 		0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		0AA109852BD46D2F00344805 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0AA109892BD4888700344805 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +94,7 @@
 		0A6A9AF02BCD729100D95A87 = {
 			isa = PBXGroup;
 			children = (
+				0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */,
 				0A6A9AFB2BCD729100D95A87 /* AIDating */,
 				0A6A9AFA2BCD729100D95A87 /* Products */,
 				0A6A9B412BCD98E000D95A87 /* Frameworks */,
@@ -108,12 +112,13 @@
 		0A6A9AFB2BCD729100D95A87 /* AIDating */ = {
 			isa = PBXGroup;
 			children = (
+				0AA109852BD46D2F00344805 /* Info.plist */,
 				0A6A9B0A2BCD72AF00D95A87 /* App */,
 				0A6A9B172BCD740600D95A87 /* Core */,
 				0A6A9B132BCD73A900D95A87 /* Shared */,
 				0A6A9B0B2BCD72DF00D95A87 /* Utils */,
 				0A6A9B002BCD729400D95A87 /* Assets.xcassets */,
-				0A6A9B3A2BCD947600D95A87 /* GoogleService-Info.plist */,
+				0AA109892BD4888700344805 /* GoogleService-Info.plist */,
 				0A6A9B022BCD729400D95A87 /* Preview Content */,
 			);
 			path = AIDating;
@@ -376,7 +381,8 @@
 			files = (
 				0A6A9B042BCD729400D95A87 /* Preview Assets.xcassets in Resources */,
 				0A6A9B012BCD729400D95A87 /* Assets.xcassets in Resources */,
-				0A6A9B3B2BCD947600D95A87 /* GoogleService-Info.plist in Resources */,
+				0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */,
+				0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -545,21 +551,24 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AIDating/Preview Content\"";
-				DEVELOPMENT_TEAM = 7T3G2FY7ZM;
+				DEVELOPMENT_TEAM = 3TV495Y2U4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AIDating/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Anime Dating Sim";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lee36war6.AIDating;
+				PRODUCT_BUNDLE_IDENTIFIER = com.36war6lee.AIDating;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -575,21 +584,24 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"AIDating/Preview Content\"";
-				DEVELOPMENT_TEAM = 7T3G2FY7ZM;
+				DEVELOPMENT_TEAM = 3TV495Y2U4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AIDating/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Anime Dating Sim";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lee36war6.AIDating;
+				PRODUCT_BUNDLE_IDENTIFIER = com.36war6lee.AIDating;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

@@ -54,7 +54,21 @@ private extension CardView {
         degrees = 0
     }
     func swipeRight() {
-        withAnimation {
+        if #available(iOS 17.0, *) {
+            withAnimation {
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    xOffset = 1500
+                    degrees = 36
+                } else {
+                    xOffset = 500
+                    degrees = 12
+                }
+            }
+        completion: {
+            userStats.like(profile: model.profile)
+            viewModel.removeCard(model)
+        }
+        } else {
             if UIDevice.current.userInterfaceIdiom == .pad {
                 xOffset = 1500
                 degrees = 36
@@ -62,14 +76,28 @@ private extension CardView {
                 xOffset = 500
                 degrees = 12
             }
-        }
-        completion: {
-            userStats.like(profile: model.profile)
-            viewModel.removeCard(model)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                userStats.reject(profile: model.profile)
+                viewModel.removeCard(model)
+            }
         }
     }
     func swipeLeft() {
-        withAnimation {
+        if #available(iOS 17.0, *) {
+            withAnimation {
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    xOffset = -1500
+                    degrees = -36
+                } else {
+                    xOffset = -500
+                    degrees = -12
+                }
+            }
+        completion: {
+            userStats.reject(profile: model.profile)
+            viewModel.removeCard(model)
+        }
+        } else {
             if UIDevice.current.userInterfaceIdiom == .pad {
                 xOffset = -1500
                 degrees = -36
@@ -77,10 +105,10 @@ private extension CardView {
                 xOffset = -500
                 degrees = -12
             }
-        }
-        completion: {
-            userStats.reject(profile: model.profile)
-            viewModel.removeCard(model)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                userStats.reject(profile: model.profile)
+                viewModel.removeCard(model)
+            }
         }
     }
     

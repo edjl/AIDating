@@ -1,5 +1,8 @@
 
 AIDating/Utils/Constants/SecurityConstants.swift
+.DS_Store
+PrivacyInfo.xcprivacy
 AIDating/GoogleService-Info.plist
+AIDating/Info.plist
 
 AIDating.xcodeproj/project.xcworkspace/xcuserdata/*
