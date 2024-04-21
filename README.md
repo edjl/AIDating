@@ -6,7 +6,7 @@ The scripts to fill the Firebase DB can be found here: https://github.com/edjl/A
 
 ## Installation
 
-Ideally uses iPhone with iOS 17+.
+Ideally uses iPhone with iOS 17+ (but still works on lower).
 
 ## Running
 
