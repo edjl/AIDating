@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContactView: View {
-    let paypalURL = URL(string: "https://www.paypal.com/paypalme/36war61")!
+    let websiteURL = URL(string: "https://sites.google.com/view/animedatingsim/home")!
     
     var body: some View {
         VStack {
@@ -16,18 +16,20 @@ struct ContactView: View {
                 .font(.title)
                 .fontWeight(.heavy)
             Text("Thank you for using my app.\n")
-            Text("If you can, please donate to my PayPal (no hard feelings if you don't).\nThis money will be used to pay for the fee I pay to get this app on the App store.\nIf the app gets popular enough, I will also use the money to upgrade my Firebase version.\n")
+            Text("If you want to suggest feedback or learn more  about my app, please check out my website (fill out the google form for feedback).\n")
             Button(action: {
-                UIApplication.shared.open(paypalURL, options: [:], completionHandler: nil)
+                UIApplication.shared.open(websiteURL, options: [:], completionHandler: nil)
             }) {
-                Text("Donate via PayPal")
+                Text("The Website")
                     .padding()
                     .foregroundColor(.white)
                     .background(Color.blue)
                     .cornerRadius(8)
             }
-            Image(uiImage: UIImage(imageLiteralResourceName: "plz_donate"))
+            Image(uiImage: UIImage(imageLiteralResourceName: "thanks"))
                 .resizable()
+                .aspectRatio(contentMode: .fit)
+            Text("As you can see above, AI generated images have a hard time with text.\n")
             
         }
         .padding()

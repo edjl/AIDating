@@ -19,7 +19,7 @@ struct MainTabView: View {
                 .tabItem { Image(systemName: "chart.bar") }
                 .tag(1)
             ContactView()
-                .tabItem { Image(systemName: "dollarsign.circle") }
+                .tabItem { Image(systemName: "info.circle") }
                 .tag(2)
         }
     }
