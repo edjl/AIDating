@@ -10,7 +10,12 @@ import SwiftUI
 struct Constants {
     
     static var screenCutoff: CGFloat {
-        (UIScreen.main.bounds.width / 2) * 0.8
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            (UIScreen.main.bounds.width / 2) * 0.66
+        }
+        else {
+            (UIScreen.main.bounds.width / 2) * 0.78
+        }
     }
     static var cardWidth: CGFloat {
         UIScreen.main.bounds.width - 20
