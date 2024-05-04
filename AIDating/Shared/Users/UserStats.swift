@@ -13,15 +13,15 @@ class UserStats: ObservableObject {
     private let leftSwipeCountKey: String = "leftSwipeKey"
     private let rightSwipeCountKey: String = "rightSwipeKey"
     
-    @Published var hairLengthCount = [0, 0]
+    @Published var hairLengthCount = [0, 0, 0, 0]
     private let hairLengthCountKey: String = "hairLengthKey"
-    @Published var hairColorCount = [0, 0, 0, 0, 0]
+    @Published var hairColorCount = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     private let hairColorCountKey: String = "hairColorKey"
-    @Published var eyeColorCount = [0, 0, 0, 0, 0]
+    @Published var eyeColorCount = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     private let eyeColorCountKey: String = "eyeColorKey"
-    @Published var skinToneCount = [0, 0]
+    @Published var skinToneCount = [0, 0, 0, 0]
     private let skinToneCountKey: String = "skinToneKey"
-    @Published var speciesCount = [0, 0, 0]
+    @Published var speciesCount = [0, 0, 0, 0, 0, 0]
     private let speciesCountKey: String = "speciesKey"
     
     init() {
@@ -45,6 +45,21 @@ class UserStats: ObservableObject {
     
     func reject(profile: Profile) {
         leftSwipeCount += 1
+        if !profile.hairLength {
+            hairLengthCount[2] += 1
+        }
+        else {
+            hairLengthCount[3] += 1
+        }
+        hairColorCount[5 + profile.hairColor.toInt()] += 1
+        eyeColorCount[5 + profile.eyeColor.toInt()] += 1
+        if !profile.skinTone {
+            skinToneCount[2] += 1
+        }
+        else {
+            skinToneCount[3] += 1
+        }
+        speciesCount[3 + profile.species.toInt()] += 1
         saveData()
     }
     func like(profile: Profile) {
@@ -153,5 +168,15 @@ class UserStats: ObservableObject {
             print("Error saving data: \(error.localizedDescription)")
         }
     }
-
+    
+    func resetUserDefaults() -> Bool {
+        UserDefaults.standard.removeObject(forKey: leftSwipeCountKey)
+        UserDefaults.standard.removeObject(forKey: rightSwipeCountKey)
+        UserDefaults.standard.removeObject(forKey: hairLengthCountKey)
+        UserDefaults.standard.removeObject(forKey: hairColorCountKey)
+        UserDefaults.standard.removeObject(forKey: eyeColorCountKey)
+        UserDefaults.standard.removeObject(forKey: skinToneCountKey)
+        UserDefaults.standard.removeObject(forKey: speciesCountKey)
+        return true
+    }
 }
