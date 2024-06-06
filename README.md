@@ -1,4 +1,4 @@
-# AI Dating App
+# AI Dating App (https://apps.apple.com/ca/app/anime-dating-sim/id6499083717)
 
 This is an iOS app that lets users swipe on fake anime dating profiles (like on Tinder).
 
