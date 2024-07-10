@@ -41,6 +41,7 @@
 		0AA03FEB2BDB1EFF00FC60DF /* PieSector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */; };
 		0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */; };
 		0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109892BD4888700344805 /* GoogleService-Info.plist */; };
+		0AEF33E82C3E272E00AB99CB /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33E72C3E272E00AB99CB /* MessageView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -76,6 +77,7 @@
 		0AA109852BD46D2F00344805 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0AA109892BD4888700344805 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		0AEF33E72C3E272E00AB99CB /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -190,6 +192,7 @@
 		0A6A9B172BCD740600D95A87 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				0AEF33E42C3E26C000AB99CB /* Message */,
 				0A6A9B552BD09F5B00D95A87 /* ContactPage */,
 				0A6A9B182BCD741400D95A87 /* Cards */,
 				0A6A9B342BCD7A5C00D95A87 /* Statistics */,
@@ -315,6 +318,30 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		0AEF33E42C3E26C000AB99CB /* Message */ = {
+			isa = PBXGroup;
+			children = (
+				0AEF33E52C3E271400AB99CB /* Model */,
+				0AEF33E62C3E271900AB99CB /* Views */,
+			);
+			path = Message;
+			sourceTree = "<group>";
+		};
+		0AEF33E52C3E271400AB99CB /* Model */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		0AEF33E62C3E271900AB99CB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0AEF33E72C3E272E00AB99CB /* MessageView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -417,6 +444,7 @@
 				0A6A9B2C2BCD75C300D95A87 /* CardStackView.swift in Sources */,
 				0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */,
 				0A6A9B2E2BCD75F700D95A87 /* CardsViewModel.swift in Sources */,
+				0AEF33E82C3E272E00AB99CB /* MessageView.swift in Sources */,
 				0A6A9B492BCEA2F800D95A87 /* Species.swift in Sources */,
 				0A6A9B2A2BCD758700D95A87 /* CardView.swift in Sources */,
 				0A6A9B1F2BCD74AC00D95A87 /* SwipeAction.swift in Sources */,
