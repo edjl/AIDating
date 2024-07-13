@@ -40,9 +40,9 @@
 		0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */; };
 		0A6C27722C4254FB0087894B /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6C27712C4254FB0087894B /* Realm */; };
 		0A6C27742C4254FB0087894B /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6C27732C4254FB0087894B /* RealmSwift */; };
+		0A6C278C2C425C9D0087894B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0A6C278B2C425C9D0087894B /* PrivacyInfo.xcprivacy */; };
 		0A94C3462C40F15400D8C774 /* AITypingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A94C3452C40F15400D8C774 /* AITypingRow.swift */; };
 		0AA03FEB2BDB1EFF00FC60DF /* PieSector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */; };
-		0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */; };
 		0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109892BD4888700344805 /* GoogleService-Info.plist */; };
 		0AEF33E82C3E272E00AB99CB /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33E72C3E272E00AB99CB /* MessageView.swift */; };
 		0AEF33F12C3E3A3500AB99CB /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F02C3E3A3500AB99CB /* Message.swift */; };
@@ -80,10 +80,10 @@
 		0A6A9B572BD09F8700D95A87 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
 		0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityConstants.swift; sourceTree = "<group>"; };
 		0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		0A6C278B2C425C9D0087894B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0A94C3452C40F15400D8C774 /* AITypingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITypingRow.swift; sourceTree = "<group>"; };
 		0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieSector.swift; sourceTree = "<group>"; };
 		0AA109852BD46D2F00344805 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0AA109892BD4888700344805 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		0AEF33E72C3E272E00AB99CB /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
 		0AEF33F02C3E3A3500AB99CB /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
@@ -112,7 +112,7 @@
 		0A6A9AF02BCD729100D95A87 = {
 			isa = PBXGroup;
 			children = (
-				0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */,
+				0A6C278B2C425C9D0087894B /* PrivacyInfo.xcprivacy */,
 				0A6A9AFB2BCD729100D95A87 /* AIDating */,
 				0A6A9AFA2BCD729100D95A87 /* Products */,
 				0A6A9B412BCD98E000D95A87 /* Frameworks */,
@@ -433,8 +433,8 @@
 			files = (
 				0A6A9B042BCD729400D95A87 /* Preview Assets.xcassets in Resources */,
 				0A6A9B012BCD729400D95A87 /* Assets.xcassets in Resources */,
+				0A6C278C2C425C9D0087894B /* PrivacyInfo.xcprivacy in Resources */,
 				0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */,
-				0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
