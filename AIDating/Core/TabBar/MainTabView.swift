@@ -18,6 +18,9 @@ struct MainTabView: View {
             StatisticsView(userStats: userStats)
                 .tabItem { Image(systemName: "chart.bar") }
                 .tag(1)
+            MessageView(userStats: userStats)
+                .tabItem { Image(systemName: "bubble.left.and.bubble.right") }
+                .tag(2)
             ContactView()
                 .tabItem { Image(systemName: "info.circle") }
                 .tag(2)

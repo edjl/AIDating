@@ -7,10 +7,24 @@
 
 import SwiftUI
 import FirebaseCore
+import RealmSwift
+
+class RealmController: ObservableObject {
+    var configuration: Realm.Configuration {
+        let config = Realm.Configuration()
+        return config
+    }
+
+    lazy var realm: Realm = {
+        try! Realm(configuration: configuration)
+    }()
+}
 
 class AppDelegate: NSObject, UIApplicationDelegate {
+    
     func application(_ application: UIApplication,
                        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        
         FirebaseApp.configure()
         return true
     }
@@ -22,11 +36,14 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 
 
 @main
-struct AIDatingApp: App {
+struct AIDatingApp: SwiftUI.App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @StateObject private var realmController = RealmController()
     var body: some Scene {
         WindowGroup {
             MainTabView(userStats: UserStats())
+                .environment(\.realmConfiguration, realmController.configuration)
+                .environment(\.realm, realmController.realm)
         }
     }
 }

@@ -24,6 +24,19 @@ class UserStats: ObservableObject {
     @Published var speciesCount = [0, 0, 0, 0, 0, 0]
     private let speciesCountKey: String = "speciesKey"
     
+    @Published var selectedImage: UIImage? {
+        didSet {
+            if let imageData = selectedImage?.jpegData(compressionQuality: 1.0) {
+                UserDefaults.standard.set(imageData, forKey: "selectedImage")
+            }
+        }
+    }
+    @Published var selectedName: String? {
+        didSet {
+            UserDefaults.standard.set(selectedName, forKey: "selectedName")
+        }
+    }
+    
     init() {
         loadData()
     }
@@ -147,6 +160,12 @@ class UserStats: ObservableObject {
 #endif
             }
         }
+        
+        if let imageData = UserDefaults.standard.data(forKey: "selectedImage"),
+           let image = UIImage(data: imageData) {
+            self.selectedImage = image
+        }
+        self.selectedName = UserDefaults.standard.string(forKey: "selectedName")
     }
     
     func saveData() {

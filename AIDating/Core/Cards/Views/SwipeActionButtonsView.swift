@@ -12,6 +12,7 @@ struct SwipeActionButtonsView: View {
     
     var body: some View {
         HStack(spacing: 32) {
+            
             Button(
                 action: {
                     viewModel.buttonSwipeAction = .reject
@@ -36,6 +37,24 @@ struct SwipeActionButtonsView: View {
                 },
                 label: {
                     Image(systemName: "heart.fill")
+                        .fontWeight(.heavy)
+                        .foregroundStyle(.green)
+                        .background {
+                            Circle()
+                                .fill(.white)
+                                .frame(width: 48, height: 48)
+                                .shadow(radius: 6)
+                        }
+                }
+            )
+            .frame(width: 48, height: 48)
+            
+            Button(
+                action: {
+                    viewModel.buttonSwipeAction = .chat
+                },
+                label: {
+                    Image(systemName: "bubble.right.fill")
                         .fontWeight(.heavy)
                         .foregroundStyle(.green)
                         .background {
