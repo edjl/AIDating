@@ -38,13 +38,13 @@
 		0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B572BD09F8700D95A87 /* ContactView.swift */; };
 		0A6A9B5A2BD1557800D95A87 /* SecurityConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */; };
 		0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */; };
+		0A6C27722C4254FB0087894B /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6C27712C4254FB0087894B /* Realm */; };
+		0A6C27742C4254FB0087894B /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0A6C27732C4254FB0087894B /* RealmSwift */; };
 		0A94C3462C40F15400D8C774 /* AITypingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A94C3452C40F15400D8C774 /* AITypingRow.swift */; };
 		0AA03FEB2BDB1EFF00FC60DF /* PieSector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */; };
 		0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */; };
 		0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109892BD4888700344805 /* GoogleService-Info.plist */; };
 		0AEF33E82C3E272E00AB99CB /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33E72C3E272E00AB99CB /* MessageView.swift */; };
-		0AEF33ED2C3E3A1800AB99CB /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 0AEF33EC2C3E3A1800AB99CB /* Realm */; };
-		0AEF33EF2C3E3A1800AB99CB /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0AEF33EE2C3E3A1800AB99CB /* RealmSwift */; };
 		0AEF33F12C3E3A3500AB99CB /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F02C3E3A3500AB99CB /* Message.swift */; };
 		0AEF33F72C3EFD5300AB99CB /* MessageBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F62C3EFD5300AB99CB /* MessageBottomBar.swift */; };
 		0AEF33F92C3F029200AB99CB /* MessageHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F82C3F029200AB99CB /* MessageHeader.swift */; };
@@ -97,12 +97,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0AEF33EF2C3E3A1800AB99CB /* RealmSwift in Frameworks */,
+				0A6C27742C4254FB0087894B /* RealmSwift in Frameworks */,
 				0A6A9B402BCD95B200D95A87 /* FirebaseAnalyticsSwift in Frameworks */,
 				0A6A9B452BCD98F300D95A87 /* FirebaseStorage in Frameworks */,
 				0A6A9B3E2BCD95B200D95A87 /* FirebaseAnalytics in Frameworks */,
 				0A6A9B432BCD98E100D95A87 /* FirebaseFirestore in Frameworks */,
-				0AEF33ED2C3E3A1800AB99CB /* Realm in Frameworks */,
+				0A6C27722C4254FB0087894B /* Realm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,8 +382,8 @@
 				0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */,
 				0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */,
 				0A6A9B442BCD98F300D95A87 /* FirebaseStorage */,
-				0AEF33EC2C3E3A1800AB99CB /* Realm */,
-				0AEF33EE2C3E3A1800AB99CB /* RealmSwift */,
+				0A6C27712C4254FB0087894B /* Realm */,
+				0A6C27732C4254FB0087894B /* RealmSwift */,
 			);
 			productName = AIDating;
 			productReference = 0A6A9AF92BCD729100D95A87 /* AIDating.app */;
@@ -415,7 +415,7 @@
 			mainGroup = 0A6A9AF02BCD729100D95A87;
 			packageReferences = (
 				0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-				0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */,
+				0A6C27702C4254FB0087894B /* XCRemoteSwiftPackageReference "realm-cocoa" */,
 			);
 			productRefGroup = 0A6A9AFA2BCD729100D95A87 /* Products */;
 			projectDirPath = "";
@@ -700,7 +700,7 @@
 				minimumVersion = 10.24.0;
 			};
 		};
-		0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */ = {
+		0A6C27702C4254FB0087894B /* XCRemoteSwiftPackageReference "realm-cocoa" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-cocoa.git";
 			requirement = {
@@ -731,14 +731,14 @@
 			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
 		};
-		0AEF33EC2C3E3A1800AB99CB /* Realm */ = {
+		0A6C27712C4254FB0087894B /* Realm */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */;
+			package = 0A6C27702C4254FB0087894B /* XCRemoteSwiftPackageReference "realm-cocoa" */;
 			productName = Realm;
 		};
-		0AEF33EE2C3E3A1800AB99CB /* RealmSwift */ = {
+		0A6C27732C4254FB0087894B /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */;
+			package = 0A6C27702C4254FB0087894B /* XCRemoteSwiftPackageReference "realm-cocoa" */;
 			productName = RealmSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
