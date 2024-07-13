@@ -38,10 +38,17 @@
 		0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B572BD09F8700D95A87 /* ContactView.swift */; };
 		0A6A9B5A2BD1557800D95A87 /* SecurityConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */; };
 		0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */; };
+		0A94C3462C40F15400D8C774 /* AITypingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A94C3452C40F15400D8C774 /* AITypingRow.swift */; };
 		0AA03FEB2BDB1EFF00FC60DF /* PieSector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */; };
 		0AA109882BD4775E00344805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */; };
 		0AA1098A2BD4888800344805 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 0AA109892BD4888700344805 /* GoogleService-Info.plist */; };
 		0AEF33E82C3E272E00AB99CB /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33E72C3E272E00AB99CB /* MessageView.swift */; };
+		0AEF33ED2C3E3A1800AB99CB /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 0AEF33EC2C3E3A1800AB99CB /* Realm */; };
+		0AEF33EF2C3E3A1800AB99CB /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0AEF33EE2C3E3A1800AB99CB /* RealmSwift */; };
+		0AEF33F12C3E3A3500AB99CB /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F02C3E3A3500AB99CB /* Message.swift */; };
+		0AEF33F72C3EFD5300AB99CB /* MessageBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F62C3EFD5300AB99CB /* MessageBottomBar.swift */; };
+		0AEF33F92C3F029200AB99CB /* MessageHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33F82C3F029200AB99CB /* MessageHeader.swift */; };
+		0AEF33FB2C3F062600AB99CB /* MessageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF33FA2C3F062600AB99CB /* MessageRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,11 +80,16 @@
 		0A6A9B572BD09F8700D95A87 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
 		0A6A9B592BD1557800D95A87 /* SecurityConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityConstants.swift; sourceTree = "<group>"; };
 		0A6A9B5B2BD1867000D95A87 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		0A94C3452C40F15400D8C774 /* AITypingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITypingRow.swift; sourceTree = "<group>"; };
 		0AA03FEA2BDB1EFF00FC60DF /* PieSector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieSector.swift; sourceTree = "<group>"; };
 		0AA109852BD46D2F00344805 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0AA109862BD475C400344805 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0AA109892BD4888700344805 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		0AEF33E72C3E272E00AB99CB /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
+		0AEF33F02C3E3A3500AB99CB /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		0AEF33F62C3EFD5300AB99CB /* MessageBottomBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBottomBar.swift; sourceTree = "<group>"; };
+		0AEF33F82C3F029200AB99CB /* MessageHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHeader.swift; sourceTree = "<group>"; };
+		0AEF33FA2C3F062600AB99CB /* MessageRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageRow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,10 +97,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0AEF33EF2C3E3A1800AB99CB /* RealmSwift in Frameworks */,
 				0A6A9B402BCD95B200D95A87 /* FirebaseAnalyticsSwift in Frameworks */,
 				0A6A9B452BCD98F300D95A87 /* FirebaseStorage in Frameworks */,
 				0A6A9B3E2BCD95B200D95A87 /* FirebaseAnalytics in Frameworks */,
 				0A6A9B432BCD98E100D95A87 /* FirebaseFirestore in Frameworks */,
+				0AEF33ED2C3E3A1800AB99CB /* Realm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -330,6 +344,7 @@
 		0AEF33E52C3E271400AB99CB /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				0AEF33F02C3E3A3500AB99CB /* Message.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -338,6 +353,10 @@
 			isa = PBXGroup;
 			children = (
 				0AEF33E72C3E272E00AB99CB /* MessageView.swift */,
+				0AEF33F62C3EFD5300AB99CB /* MessageBottomBar.swift */,
+				0AEF33F82C3F029200AB99CB /* MessageHeader.swift */,
+				0AEF33FA2C3F062600AB99CB /* MessageRow.swift */,
+				0A94C3452C40F15400D8C774 /* AITypingRow.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -363,6 +382,8 @@
 				0A6A9B3F2BCD95B200D95A87 /* FirebaseAnalyticsSwift */,
 				0A6A9B422BCD98E100D95A87 /* FirebaseFirestore */,
 				0A6A9B442BCD98F300D95A87 /* FirebaseStorage */,
+				0AEF33EC2C3E3A1800AB99CB /* Realm */,
+				0AEF33EE2C3E3A1800AB99CB /* RealmSwift */,
 			);
 			productName = AIDating;
 			productReference = 0A6A9AF92BCD729100D95A87 /* AIDating.app */;
@@ -394,6 +415,7 @@
 			mainGroup = 0A6A9AF02BCD729100D95A87;
 			packageReferences = (
 				0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */,
 			);
 			productRefGroup = 0A6A9AFA2BCD729100D95A87 /* Products */;
 			projectDirPath = "";
@@ -431,16 +453,21 @@
 				0A6A9B542BD0908000D95A87 /* PieChartCaptionView.swift in Sources */,
 				0A6A9B162BCD73CE00D95A87 /* Profile.swift in Sources */,
 				0A6A9B112BCD735500D95A87 /* MockData.swift in Sources */,
+				0AEF33FB2C3F062600AB99CB /* MessageRow.swift in Sources */,
+				0A94C3462C40F15400D8C774 /* AITypingRow.swift in Sources */,
 				0A6A9B362BCD7A8200D95A87 /* StatisticsView.swift in Sources */,
 				0A6A9B242BCD750700D95A87 /* ProfileInfoView.swift in Sources */,
 				0A6A9AFD2BCD729100D95A87 /* AIDatingApp.swift in Sources */,
 				0A6A9B582BD09F8700D95A87 /* ContactView.swift in Sources */,
 				0A6A9B392BCD7E4E00D95A87 /* ProportionalBarView.swift in Sources */,
+				0AEF33F12C3E3A3500AB99CB /* Message.swift in Sources */,
 				0AA03FEB2BDB1EFF00FC60DF /* PieSector.swift in Sources */,
 				0A6A9B0F2BCD732500D95A87 /* Constants.swift in Sources */,
 				0A6A9B332BCD776200D95A87 /* UserStats.swift in Sources */,
 				0A6A9B1C2BCD748000D95A87 /* CardModel.swift in Sources */,
+				0AEF33F72C3EFD5300AB99CB /* MessageBottomBar.swift in Sources */,
 				0A6A9B262BCD752F00D95A87 /* SwipeActionIndicatorView.swift in Sources */,
+				0AEF33F92C3F029200AB99CB /* MessageHeader.swift in Sources */,
 				0A6A9B2C2BCD75C300D95A87 /* CardStackView.swift in Sources */,
 				0A6A9B5C2BD1867000D95A87 /* LoadingView.swift in Sources */,
 				0A6A9B2E2BCD75F700D95A87 /* CardsViewModel.swift in Sources */,
@@ -673,6 +700,14 @@
 				minimumVersion = 10.24.0;
 			};
 		};
+		0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-cocoa.git";
+			requirement = {
+				kind = exactVersion;
+				version = 10.15.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -695,6 +730,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0A6A9B3C2BCD95B200D95A87 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
+		};
+		0AEF33EC2C3E3A1800AB99CB /* Realm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */;
+			productName = Realm;
+		};
+		0AEF33EE2C3E3A1800AB99CB /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0AEF33EB2C3E3A1800AB99CB /* XCRemoteSwiftPackageReference "realm-cocoa" */;
+			productName = RealmSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

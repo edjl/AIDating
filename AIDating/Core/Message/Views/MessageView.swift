@@ -5,76 +5,147 @@
 //  Created by Edward Lee on 2024-07-09.
 //
 
+
+
 import SwiftUI
+import RealmSwift
 
 struct MessageView: View {
-    var profile: Profile?
-    @State var chatText = ""
+    @Environment(\.realm) private var realm
+    @ObservedResults(Message.self) var messages
+    @State private var messageCount: Int = 0
     
+    @State private var chatText = ""
+    @State private var typingText = "Typing"
+    @State private var aiThinking = false
+    @State private var latestId: ObjectId?
+    @ObservedObject var userStats: UserStats
+    @State private var refreshFlag = false
+
     var body: some View {
         VStack {
-            Text((profile?.firstName) ?? "")
-                .font(.title)
-                .fontWeight(.heavy)
-            ScrollView {
-                ForEach(0..<20) { num in
-                    HStack{
-                        Spacer()
-                        HStack {
-                            Text("Fake MSG for now!!")
-                                .foregroundColor(.white)
+            MessageHeader(userStats: userStats)
+
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 8) {
+                        ForEach(messages) { message in
+                            MessageRow(message: message)
                         }
-                        .padding()
-                        .background(Color.blue)
-                        .cornerRadius(8.0)
                     }
                     .padding(.horizontal)
                     .padding(.top, 8)
-                }
-                HStack{ Spacer() }
-            }
-            .background(Color(.init(white: 0.95, alpha: 1)))
-            
-            messageBottomBar
-        }
-            
-    }
-    
-    
-    private var messageBottomBar: some View {
-        HStack (spacing: 16) {
-            TextEditor(text: $chatText)
-                .frame(height: 36)
-                .onChange(of: chatText) { newValue in
-                    if newValue.count > 280 {
-                        chatText = String(newValue.prefix(280))
+                    
+                    HStack { Spacer() }
+                    
+                    if refreshFlag {
+                        EmptyView()
                     }
                 }
-                .border(chatText.count >= 280 ? Color.red : Color(.init(white: 0.8, alpha: 1)))
-                .onSubmit {
-                    sendAction()
+                .background(Color(.init(white: 0.95, alpha: 1)))
+                .onChange(of: messages.count) { newCount in
+                    handleMessagesChange(proxy: proxy, newCount: newCount)
                 }
-            
-            Button(action: {
-                sendAction()
-            }) {
-                Text("Send")
-                    .foregroundColor(.white)
+                .onChange(of: userStats.selectedName) { _ in
+                    if let last = messages.last {
+                        withAnimation {
+                            proxy.scrollTo(last.id)
+                        }
+                    }
+                }
+                .onAppear() {
+                    messageCount = messages.count
+                    if let last = messages.last {
+                        withAnimation {
+                            proxy.scrollTo(last.id)
+                        }
+                    }
+                }
             }
-            .padding(.horizontal)
-            .padding(.vertical, 8)
-            .background(Color.blue)
-            .cornerRadius(4)
+
+            MessageBottomBar(messages: .constant(messages), refreshFlag: $refreshFlag)
         }
-        .padding(.horizontal)
-        .padding(.vertical, 8)
     }
     
     
-    func sendAction() {
+    private func handleMessagesChange(proxy: ScrollViewProxy, newCount: Int) {
+        if let last = messages.last {
+            while messages.count > 50 {
+                removeEarliest()
+            }
+            if !aiThinking && last.user && latestId != last.id {
+                latestId = last.id
+                aiThinking = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    addAIThinking()
+                }
+                let randDelay = Double.random(in: 5...10)
+                DispatchQueue.main.asyncAfter(deadline: .now() + randDelay) {
+                    if let secondLastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).dropFirst().first {
+                        withAnimation {
+                            proxy.scrollTo(secondLastMessage.id, anchor: .bottom)
+                        }
+                    }
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + randDelay + 0.8) {
+                    aiThinking = false
+                    removeAIThinkingMessage()
+                }
+            }
+            withAnimation {
+                proxy.scrollTo(last.id, anchor: .bottom)
+            }
+        }
+        messageCount = newCount
     }
+    
+    private func removeEarliest() {
+        do {
+            try realm.write {
+                    let messagesToDelete = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: true).prefix(1)
+                    realm.delete(messagesToDelete)
+            }
+        } catch {
+#if DEBUG
+            print("Error dealing with message: \(error.localizedDescription)")
+#endif
+        }
+    }
+    private func addAIThinking() {
+        let newMessage = Message(text: "", user: false)
+        do {
+            try realm.write {
+                realm.add(newMessage, update: .error)
+            }
+        } catch {
+#if DEBUG
+            print("Error dealing with message: \(error.localizedDescription)")
+#endif
+        }
+    }
+    private func removeAIThinkingMessage() {
+        do {
+            try realm.write {
+                if let lastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).first {
+                    if lastMessage.user == false && lastMessage.text == "" {
+                        realm.delete(lastMessage)
+                    }
+                }
+            }
+        } catch let error {
+#if DEBUG
+            print("Error removing last message: \(error.localizedDescription)")
+#endif
+        }
+    }
+    
 }
 
-#Preview {
-    MessageView(profile: MockData.profiles[2])
+
+
+
+struct MessageView_Previews: PreviewProvider {
+    static var previews: some View {
+        MessageView(userStats: UserStats())
+    }
 }

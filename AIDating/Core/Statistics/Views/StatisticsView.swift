@@ -14,7 +14,6 @@ struct StatisticsView: View {
     @ObservedObject var userStats: UserStats
     var body: some View {
         let totalSwipes = userStats.leftSwipeCount + userStats.rightSwipeCount
-        let padding = CGFloat(30)
         
         let leftSwipesCount = userStats.leftSwipeCount
         let rightSwipesCount = userStats.rightSwipeCount

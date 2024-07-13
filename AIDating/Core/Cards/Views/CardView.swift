@@ -53,6 +53,10 @@ private extension CardView {
         xOffset = 0
         degrees = 0
     }
+    func setChatProfile() {
+        userStats.selectedImage = model.profile.image
+        userStats.selectedName = model.profile.firstName
+    }
     func swipeRight() {
         if #available(iOS 17.0, *) {
             withAnimation {
@@ -120,6 +124,9 @@ private extension CardView {
             case.reject:
                 swipeLeft()
             case.like:
+                swipeRight()
+            case.chat:
+                setChatProfile()
                 swipeRight()
             }
         }
