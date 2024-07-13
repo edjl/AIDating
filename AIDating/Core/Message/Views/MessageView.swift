@@ -11,6 +11,7 @@ import SwiftUI
 import RealmSwift
 
 struct MessageView: View {
+    @Environment(\.colorScheme) var colorScheme
     @Environment(\.realm) private var realm
     @ObservedResults(Message.self) var messages
     @State private var messageCount: Int = 0
@@ -25,6 +26,9 @@ struct MessageView: View {
     var body: some View {
         VStack {
             MessageHeader(userStats: userStats)
+                .onTapGesture {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
 
             ScrollViewReader { proxy in
                 ScrollView {
@@ -42,7 +46,9 @@ struct MessageView: View {
                         EmptyView()
                     }
                 }
-                .background(Color(.init(white: 0.95, alpha: 1)))
+                .background(
+                    colorScheme == .dark ? Color(.init(white: 0.1, alpha: 1)) : Color(.init(white: 0.95, alpha: 1))
+                )
                 .onChange(of: messages.count) { newCount in
                     handleMessagesChange(proxy: proxy, newCount: newCount)
                 }
@@ -61,6 +67,9 @@ struct MessageView: View {
                         }
                     }
                 }
+            }
+            .onTapGesture {
+                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             }
 
             MessageBottomBar(messages: .constant(messages), refreshFlag: $refreshFlag)
