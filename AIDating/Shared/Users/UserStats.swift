@@ -147,7 +147,8 @@ class UserStats: ObservableObject {
     }
     
     func getSwipeNum() -> Int {
-        loadData()
+        leftSwipeCount = UserDefaults.standard.integer(forKey: leftSwipeCountKey)
+        rightSwipeCount = UserDefaults.standard.integer(forKey: rightSwipeCountKey)
         return leftSwipeCount + rightSwipeCount
     }
     
