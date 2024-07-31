@@ -51,6 +51,9 @@ struct MessageView: View {
                 )
                 .onChange(of: messages.count) { newCount in
                     handleMessagesChange(proxy: proxy, newCount: newCount)
+#if DEBUG
+                    print("Last: \(messages.last!.text)")
+#endif
                 }
                 .onChange(of: userStats.selectedName) { _ in
                     if let last = messages.last {
@@ -60,6 +63,8 @@ struct MessageView: View {
                     }
                 }
                 .onAppear() {
+                    removeAIThinkingMessage()
+                    aiThinking = false
                     messageCount = messages.count
                     if let last = messages.last {
                         withAnimation {
@@ -90,9 +95,9 @@ struct MessageView: View {
                 }
                 let randDelay = Double.random(in: 5...10)
                 DispatchQueue.main.asyncAfter(deadline: .now() + randDelay) {
-                    if let secondLastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).dropFirst().first {
+                    if let lastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).first {
                         withAnimation {
-                            proxy.scrollTo(secondLastMessage.id, anchor: .bottom)
+                            proxy.scrollTo(lastMessage.id, anchor: .bottom)
                         }
                     }
                 }
