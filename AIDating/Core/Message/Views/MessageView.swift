@@ -5,8 +5,6 @@
 //  Created by Edward Lee on 2024-07-09.
 //
 
-
-
 import SwiftUI
 import RealmSwift
 
@@ -15,7 +13,6 @@ struct MessageView: View {
     @Environment(\.realm) private var realm
     @ObservedResults(Message.self) var messages
     @State private var messageCount: Int = 0
-    
     @State private var chatText = ""
     @State private var typingText = "Typing"
     @State private var aiThinking = false
@@ -35,7 +32,13 @@ struct MessageView: View {
                     VStack(spacing: 8) {
                         ForEach(messages) { message in
                             MessageRow(message: message)
+                                .id(message.id) // Ensure each message has a unique ID
                         }
+                        
+                        // Add a sentinel view at the bottom to represent the end of the list
+                        Color.clear
+                            .id("endOfMessages") // Unique ID for the end position
+                            .frame(height: 0) // Just takes space, no visible content
                     }
                     .padding(.horizontal)
                     .padding(.top, 8)
@@ -51,63 +54,66 @@ struct MessageView: View {
                 )
                 .onChange(of: messages.count) { newCount in
                     handleMessagesChange(proxy: proxy, newCount: newCount)
-#if DEBUG
-                    print("Last: \(messages.last!.text)")
-#endif
-                }
-                .onChange(of: userStats.selectedName) { _ in
-                    if let last = messages.last {
-                        withAnimation {
-                            proxy.scrollTo(last.id)
-                        }
-                    }
                 }
                 .onAppear() {
                     removeAIThinkingMessage()
                     aiThinking = false
                     messageCount = messages.count
-                    if let last = messages.last {
-                        withAnimation {
-                            proxy.scrollTo(last.id)
-                        }
+                    withAnimation {
+                        proxy.scrollTo("endOfMessages", anchor: .bottom)
                     }
                 }
-            }
-            .onTapGesture {
-                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                .background(
+                    GeometryReader { geometry in
+                        Color.clear.preference(key: ScrollOffsetKey.self, value: geometry.frame(in: .global).maxY)
+                    }
+                )
             }
 
             MessageBottomBar(messages: .constant(messages), refreshFlag: $refreshFlag)
         }
     }
     
-    
     private func handleMessagesChange(proxy: ScrollViewProxy, newCount: Int) {
         if let last = messages.last {
-            while messages.count > 50 {
+            while messages.count > 30 {
                 removeEarliest()
             }
             if !aiThinking && last.user && latestId != last.id {
                 latestId = last.id
                 aiThinking = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                     addAIThinking()
-                }
-                let randDelay = Double.random(in: 5...10)
-                DispatchQueue.main.asyncAfter(deadline: .now() + randDelay) {
-                    if let lastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).first {
-                        withAnimation {
-                            proxy.scrollTo(lastMessage.id, anchor: .bottom)
-                        }
+                    withAnimation(.easeInOut(duration: 0.7)) {
+                        proxy.scrollTo("endOfMessages", anchor: .bottom)
                     }
                 }
-                DispatchQueue.main.asyncAfter(deadline: .now() + randDelay + 0.8) {
-                    aiThinking = false
-                    removeAIThinkingMessage()
+                
+                Task {
+                    if let response = await ChatAPI.sendMessage(message: last.text) {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            // Remove the AI thinking message
+                            aiThinking = false
+                            removeAIThinkingMessage()
+
+                            // Add the new message received from the AI
+                            let newMessage = Message(text: response, user: false)
+                            do {
+                                try realm.write {
+                                    realm.add(newMessage, update: .error)
+                                }
+                            } catch {
+                                print("Error adding message: \(error.localizedDescription)")
+                            }
+                            
+                            withAnimation(.easeInOut(duration: 2.0)) {
+                                proxy.scrollTo("endOfMessages", anchor: .bottom)
+                            }
+                        }
+                    } else {
+                        print("Failed to get response from AI")
+                    }
                 }
-            }
-            withAnimation {
-                proxy.scrollTo(last.id, anchor: .bottom)
             }
         }
         messageCount = newCount
@@ -116,15 +122,14 @@ struct MessageView: View {
     private func removeEarliest() {
         do {
             try realm.write {
-                    let messagesToDelete = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: true).prefix(1)
-                    realm.delete(messagesToDelete)
+                let messagesToDelete = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: true).prefix(1)
+                realm.delete(messagesToDelete)
             }
         } catch {
-#if DEBUG
             print("Error dealing with message: \(error.localizedDescription)")
-#endif
         }
     }
+    
     private func addAIThinking() {
         let newMessage = Message(text: "", user: false)
         do {
@@ -132,11 +137,10 @@ struct MessageView: View {
                 realm.add(newMessage, update: .error)
             }
         } catch {
-#if DEBUG
             print("Error dealing with message: \(error.localizedDescription)")
-#endif
         }
     }
+    
     private func removeAIThinkingMessage() {
         do {
             try realm.write {
@@ -147,16 +151,17 @@ struct MessageView: View {
                 }
             }
         } catch let error {
-#if DEBUG
             print("Error removing last message: \(error.localizedDescription)")
-#endif
         }
     }
-    
 }
 
-
-
+struct ScrollOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
 
 struct MessageView_Previews: PreviewProvider {
     static var previews: some View {
