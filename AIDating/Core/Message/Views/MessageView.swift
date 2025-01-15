@@ -12,6 +12,7 @@ struct MessageView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.realm) private var realm
     @ObservedResults(Message.self) var messages
+    
     @State private var messageCount: Int = 0
     @State private var chatText = ""
     @State private var typingText = "Typing"
@@ -53,15 +54,28 @@ struct MessageView: View {
                     colorScheme == .dark ? Color(.init(white: 0.1, alpha: 1)) : Color(.init(white: 0.95, alpha: 1))
                 )
                 .onChange(of: messages.count) { newCount in
+                    print("Scrolling: \n\(messages.last)")
+                    withAnimation(.easeInOut(duration: 1.0)) {
+                        proxy.scrollTo("endOfMessages", anchor: .bottom)
+                    }
                     handleMessagesChange(proxy: proxy, newCount: newCount)
                 }
                 .onAppear() {
-                    removeAIThinkingMessage()
                     aiThinking = false
-                    messageCount = messages.count
-                    withAnimation {
-                        proxy.scrollTo("endOfMessages", anchor: .bottom)
+                    if let last = messages.last {
+                        if !last.user && last.text == "" {
+                            removeAIThinkingMessage()
+                        }
+                        else {
+                            withAnimation(.easeInOut(duration: 1.0)) {
+                                proxy.scrollTo(last.id)
+                            }
+                        }
                     }
+                    messageCount = messages.count
+                }
+                .onTapGesture {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
                 .background(
                     GeometryReader { geometry in
@@ -82,16 +96,10 @@ struct MessageView: View {
             if !aiThinking && last.user && latestId != last.id {
                 latestId = last.id
                 aiThinking = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    addAIThinking()
-                    withAnimation(.easeInOut(duration: 0.7)) {
-                        proxy.scrollTo("endOfMessages", anchor: .bottom)
-                    }
-                }
                 
                 Task {
                     if let response = await ChatAPI.sendMessage(message: last.text) {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
                             // Remove the AI thinking message
                             aiThinking = false
                             removeAIThinkingMessage()
@@ -106,13 +114,14 @@ struct MessageView: View {
                                 print("Error adding message: \(error.localizedDescription)")
                             }
                             
-                            withAnimation(.easeInOut(duration: 2.0)) {
-                                proxy.scrollTo("endOfMessages", anchor: .bottom)
-                            }
                         }
                     } else {
                         print("Failed to get response from AI")
                     }
+                }
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    addAIThinking()
                 }
             }
         }
@@ -135,6 +144,7 @@ struct MessageView: View {
         do {
             try realm.write {
                 realm.add(newMessage, update: .error)
+                refreshFlag.toggle()
             }
         } catch {
             print("Error dealing with message: \(error.localizedDescription)")
@@ -148,6 +158,7 @@ struct MessageView: View {
                     if lastMessage.user == false && lastMessage.text == "" {
                         realm.delete(lastMessage)
                     }
+                    refreshFlag.toggle()
                 }
             }
         } catch let error {

@@ -57,11 +57,13 @@ struct MessageBottomBar: View {
             if let lastMessage = realm.objects(Message.self).sorted(byKeyPath: "timestamp", ascending: false).first{
                 if (!(lastMessage.user)) && (lastMessage.text == "") {
                     try realm.write {
-                        realm.delete(lastMessage)
+                        lastMessage.text = newMessage.text
+                        lastMessage.user = true
+                        //realm.delete(lastMessage)
                     }
-                    try realm.write {
+                    /*try realm.write {
                         realm.add(newMessage, update: .error)
-                    }
+                    }*/
                     try realm.write {
                         let tmpMsg = Message(text: "", user: false)
                         realm.add(tmpMsg, update: .error)
