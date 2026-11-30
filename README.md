@@ -15,3 +15,9 @@ Ideally uses xCode 15+.
 Will need to create these files:
   - AIDating/Utils/Constants/SecurityConstants.swift
   - AIDating/GoogleService-Info.plist
+
+## App Store Link (browser onlly)
+
+The app is currently off the Apple App Store. But you can still find it via this link in a browser:
+
+https://apps.apple.com/ca/app/anime-dating-sim/id6499083717
